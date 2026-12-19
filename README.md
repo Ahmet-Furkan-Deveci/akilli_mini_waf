@@ -1,1 +1,1 @@
-# mini_wafe
+# akilli_mini_waf
