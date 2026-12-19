@@ -1,1 +1,1 @@
-# akiili_mini_wafe
+# akilli_mini_wafe
