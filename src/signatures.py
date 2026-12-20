@@ -1,47 +1,51 @@
 import re
 
-# Her imza: kimlik, saldırı türü, önem derecesi, regex ve açıklama
+# Her imza: kimlik, saldiri turu, onem derecesi, regex ve aciklama
 SIGNATURES = [
     # ---------- SQL Injection ----------
-    {"id": "SQLI-001", "type": "SQL Injection", "severity": "high",
+    {"id": "SQLI-001", "type": "SQL Injection", "severity": "high", "enabled": True,
      "pattern": r"\bunion\s+(all\s+)?select\b",
-     "description": "UNION SELECT ile veri çekme"},
-    {"id": "SQLI-002", "type": "SQL Injection", "severity": "high",
+     "description": "UNION SELECT ile veri cekme"},
+    {"id": "SQLI-002", "type": "SQL Injection", "severity": "high", "enabled": True,
      "pattern": r"'\s*(or|and)\s+'?\w+'?\s*=\s*'?\w+",
-     "description": "Tırnaktan sonra her zaman doğru koşul (' or 1=1)"},
-    {"id": "SQLI-003", "type": "SQL Injection", "severity": "high",
-     "pattern": r";\s*(drop|delete|insert|update|truncate)\s+\w+",
-     "description": "Noktalı virgülle ikinci SQL komutu ekleme"},
-    {"id": "SQLI-004", "type": "SQL Injection", "severity": "medium",
+     "description": "Tirnaktan sonra her zaman dogru kosul (' or 1=1)"},
+    # DEGISTI (yanlis alarm duzeltmesi). Eski kalip:
+    #   r";\s*(drop|delete|insert|update|truncate)\s+\w+"
+    # "great product; update me" gibi normal yaziya takiliyordu.
+    # Yeni kalip tam SQL komut yapisini ariyor.
+    {"id": "SQLI-003", "type": "SQL Injection", "severity": "high", "enabled": True,
+     "pattern": r";\s*(drop\s+(table|database)|delete\s+from|insert\s+into|update\s+\w+\s+set|truncate\s+table)\b",
+     "description": "Noktali virgulden sonra tam SQL komutu"},
+    {"id": "SQLI-004", "type": "SQL Injection", "severity": "medium", "enabled": True,
      "pattern": r"'\s*(--|#|/\*)",
-     "description": "Tırnaktan sonra SQL yorumu ile sorguyu kesme"},
+     "description": "Tirnaktan sonra SQL yorumu ile sorguyu kesme"},
 
     # ---------- XSS ----------
-    {"id": "XSS-001", "type": "XSS", "severity": "high",
+    {"id": "XSS-001", "type": "XSS", "severity": "high", "enabled": True,
      "pattern": r"<\s*script\b",
      "description": "script etiketi"},
-    {"id": "XSS-002", "type": "XSS", "severity": "high",
+    {"id": "XSS-002", "type": "XSS", "severity": "high", "enabled": True,
      "pattern": r"\bon(error|load|mouseover|click|focus)\s*=",
-     "description": "HTML olay (event) niteliğiyle kod çalıştırma"},
-    {"id": "XSS-003", "type": "XSS", "severity": "medium",
+     "description": "HTML olay nitelligiyle kod calistirma"},
+    {"id": "XSS-003", "type": "XSS", "severity": "medium", "enabled": True,
      "pattern": r"java\s*script\s*:",
-     "description": "javascript protokolü"},
-    {"id": "XSS-004", "type": "XSS", "severity": "medium",
+     "description": "javascript protokolu"},
+    {"id": "XSS-004", "type": "XSS", "severity": "medium", "enabled": True,
      "pattern": r"<\s*(iframe|img|svg|object|embed)\b",
-     "description": "Kod taşıyabilen HTML etiketleri"},
+     "description": "Kod tasiyabilen HTML etiketleri"},
 
     # ---------- Path Traversal ----------
-    {"id": "PT-001", "type": "Path Traversal", "severity": "high",
+    {"id": "PT-001", "type": "Path Traversal", "severity": "high", "enabled": True,
      "pattern": r"(\.\./|\.\.\\)",
-     "description": "Üst klasöre çıkma (../)"},
-    {"id": "PT-002", "type": "Path Traversal", "severity": "high",
+     "description": "Ust klasore cikma (../)"},
+    {"id": "PT-002", "type": "Path Traversal", "severity": "high", "enabled": True,
      "pattern": r"(/etc/passwd|/etc/shadow|boot\.ini|win\.ini)",
-     "description": "Hassas sistem dosyası adı"},
-    {"id": "PT-003", "type": "Path Traversal", "severity": "medium",
+     "description": "Hassas sistem dosyasi adi"},
+    {"id": "PT-003", "type": "Path Traversal", "severity": "medium", "enabled": True,
      "pattern": r"(%2e%2e|\.\.%2f)",
-     "description": "Çift kodlanmış ../ (decode sonrası hâlâ kodlu)"},
+     "description": "Cift kodlanmis ../ (bir decode sonrasi hala kodlu)"},
 ]
 
-# Regex'leri bir kez derle (hızlı olsun diye)
+# Regex'leri bir kez derle (hizli olsun diye)
 for sig in SIGNATURES:
     sig["regex"] = re.compile(sig["pattern"], re.IGNORECASE)
