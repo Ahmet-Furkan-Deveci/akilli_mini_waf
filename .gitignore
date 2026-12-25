@@ -12,3 +12,4 @@ output/*.pkl
 # Editör
 .vscode/
 .idea/
+output/*.csv
