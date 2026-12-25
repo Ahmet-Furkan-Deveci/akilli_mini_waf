@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Büyük veri ve üretilen dosyalar
+data/raw/*.txt
+data/processed/
+output/*.pkl
+
+# Editör
+.vscode/
+.idea/
+output/*.csv
